@@ -46,9 +46,9 @@ export function LearningJourney() {
         {/* Bottom proof */}
         <div className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-3">
           {[
-            { value: '10 weeks', label: 'Structured curriculum' },
-            { value: '20',      label: 'Live sessions per cohort' },
-            { value: '6',      label: 'Portfolio projects' },
+            { value: '7 weeks', label: 'Structured curriculum' },
+            { value: '14',      label: 'Live sessions per cohort' },
+            { value: '3',      label: 'Portfolio projects' },
           ].map((item) => (
             <div key={item.label} className="bg-slate-950 px-8 py-8 text-center">
               <p className="text-3xl font-bold text-white">{item.value}</p>

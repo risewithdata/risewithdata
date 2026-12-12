@@ -187,7 +187,7 @@ export function VolunteerForm() {
           <p className="text-2xl">🎉</p>
           <p className="mt-2 font-semibold text-green-800">Application received!</p>
           <p className="mt-1 text-sm text-green-600">
-            We'll review your application and reach out within 2 weeks.
+            We'll review your application and reach out within 2-3 days.
           </p>
         </div>
       )}

@@ -9,7 +9,7 @@ export const featuredPrograms = [
     title: 'Data Analyst Fellowship',
     slug: 'power-bi-data-analyst-fellowship',
     format: 'Live Online',
-    duration: '10 weeks',
+    duration: '7 weeks',
     startDate: 'Rolling cohorts',
     level: 'Beginner – Intermediate',
     rating: 4.9,
@@ -22,20 +22,20 @@ export const featuredPrograms = [
     title: 'November Cohort',
     slug: 'cohort-washington',
     format: 'Live Online',
-    duration: '10 weeks',
-    startDate: 'November 28, 2026',
+    duration: '7 weeks',
+    startDate: 'December 5, 2026',
     level: 'Beginner – Intermediate',
     rating: 4.9,
     enrollments: '20 seats available',
     price: '$1,297',
-    badge: 'Starts November 28th',
+    badge: 'Starts December 5th',
     desc: 'November cohort of the Power BI fellowship. Intensive, cohort-based, with twice-weekly live sessions.',
   },
   {
     title: 'Cohort Lincoln',
     slug: 'cohort-lincoln',
     format: 'Live Online',
-    duration: '10 weeks',
+    duration: '7 weeks',
     startDate: 'September 5, 2026',
     level: 'Beginner – Intermediate',
     rating: 4.9,
@@ -50,7 +50,7 @@ export const journeySteps = [
   {
     step: '01',
     title: 'Apply & Get Accepted',
-    description: 'For Starter track — fill out a short application. We\'ll let you know the result within 2 weeks. For other tracks — pay now and get instant confirmation.',
+    description: 'For Starter track — fill out a short application. We\'ll let you know the result within 2-3 days. For other tracks — pay now and get instant confirmation.',
     icon: '📋',
     cta: 'Apply Now',
   },
@@ -64,7 +64,7 @@ export const journeySteps = [
   {
     step: '03',
     title: 'Launch Your Data Career',
-    description: 'Graduate with 6 portfolio projects, a verified certificate, and career coaching.',
+    description: 'Graduate with 3 portfolio projects, a verified certificate, and career coaching.',
     icon: '🚀',
     cta: 'See Outcomes',
   },
@@ -109,19 +109,19 @@ export const instructors = [
   {
     name: 'Ranjana Chowdaiah',
     title: 'Business Intelligence & Analytics Consultant',
-    company: 'Xerox',
+    company: 'Xerox (Ex- Deloitte, Ex- Cisco)',
     experience: 'Lead Trainer',
     bio: 'Business Intelligence and Analytics Consultant at Xerox. Brings real-world enterprise BI experience to every live session.',
     social: { twitter: '#', linkedin: '#' },
   },
-  {
+/*   {
     name: 'Lokesh Penugonda',
     title: 'Senior Business Intelligence Analyst',
-    company: 'Support Trainer',
-    experience: 'Support Trainer',
+    company: 'Guest Trainer',
+    experience: 'Guest Trainer',
     bio: 'Senior Business Intelligence Analyst with hands-on Power BI expertise. Dedicated to helping students build actionable insights.',
     social: { twitter: '#', linkedin: 'https://www.linkedin.com/in/lokesh-penugonda' },
-  },
+  }, */
 ];
 
 export const curriculumModules = [
@@ -178,7 +178,7 @@ export const pricingPlans = [
     description: 'Live instruction with a cohort of 30',
     perks: [
       'Everything in Self-Paced',
-      '20 live sessions',
+      '14 live sessions',
       'Weekly instructor feedback',
       'Capstone project review',
       'Career coaching + resume review',
@@ -217,7 +217,7 @@ export const faqs = [
   {
     question: 'What do I get when I finish?',
     answer:
-      'A verified RiseWithData Fellowship Certificate, a shareable portfolio of 6 real projects, career coaching, and access to our alumni network.',
+      'A verified RiseWithData Fellowship Certificate, a shareable portfolio of 3 real projects, career coaching, and access to our alumni network.',
   },
   {
     question: 'What tools do I need?',

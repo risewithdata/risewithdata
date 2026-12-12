@@ -11,7 +11,7 @@ function cuid() {
 const PLAN_PRICES: Record<string, number> = {
   Core:     8900,
   Advanced: 13900,
-  Elite:    25000,
+  Elite:    9900,
 };
 
 export async function POST(req: NextRequest) {

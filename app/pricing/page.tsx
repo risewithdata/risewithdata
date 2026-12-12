@@ -7,27 +7,29 @@ const plans = [
     name: 'Starter',
     description: 'A real taste of data analytics with live, project-based instruction.',
     price: 'Free',
-    priceNote: 'refundable deposit*',
+    priceNote: 'refundable deposit',
     popular: false,
     badge: null,
     badgeColor: null,
     cta: 'Apply Free',
     href: '/apply',
     ctaColor: 'bg-slate-900 hover:bg-slate-700 text-white',
-    confirmation: { label: 'Results within 2 weeks', color: 'bg-blue-50 text-blue-700 border border-blue-200' },
+    confirmation: { label: 'Results within 2-3 days', color: 'bg-blue-50 text-blue-700 border border-blue-200' },
     stats: [
-      { value: '5',    label: 'weeks' },
-      { value: '10',   label: 'sessions' },
-      { value: '12.5', label: 'hours' },
+      { value: '7',    label: 'weeks' },
+      { value: '14',   label: 'sessions' },
+      { value: '17.5', label: 'hours' },
     ],
     perks: [
-      { text: '5 homework assignments', highlight: false },
-      { text: '1 hands-on Power BI project', highlight: true },
-      { text: 'Limited seats', highlight: false },
+      { text: '7 homework assignments', highlight: false },
+      { text: '3 hands-on Power BI projects', highlight: true },
+      { text: 'Resume review & feedback', highlight: false },
+      { text: 'Certification of Training', highlight: false },
     ],
   },
   {
     name: 'Core',
+    hidden: true,
     description: 'A fuller curriculum with more projects, more practice, and a certificate.',
     price: '$89',
     priceNote: 'one-time',
@@ -52,6 +54,7 @@ const plans = [
   },
   {
     name: 'Advanced',
+    hidden: true,
     description: 'Our most complete track, with dedicated Power BI and Data Engineering projects.',
     price: '$139',
     priceNote: 'one-time',
@@ -76,15 +79,18 @@ const plans = [
   },
   {
     name: 'Elite',
+    hidden: true,
     description: 'Everything in Advanced, plus personalized 1:1 coaching to accelerate your growth.',
-    price: '$179',
+    price: '$99',
+    originalPrice: '$179',
+    offerLabel: 'Black Friday Offer',
     priceNote: 'one-time',
     popular: false,
     badge: '+ 1:1 Coaching',
-    badgeColor: 'bg-purple-600 text-white',
+    badgeColor: 'bg-gradient-to-r from-red-600 to-orange-500 text-white',
     cta: 'Enroll Now',
     href: '/checkout?plan=Elite',
-    ctaColor: 'bg-purple-600 hover:bg-purple-700 text-white',
+    ctaColor: 'bg-red-600 hover:bg-red-700 text-white',
     confirmation: { label: 'Instant confirmation', color: 'bg-emerald-50 text-emerald-700 border border-emerald-200' },
     stats: [
       { value: '10', label: 'weeks' },
@@ -97,6 +103,8 @@ const plans = [
     ],
   },
 ];
+
+const visiblePlans = plans.filter((plan) => !('hidden' in plan && plan.hidden));
 
 export default function PricingPage() {
   return (
@@ -118,18 +126,22 @@ export default function PricingPage() {
             <div className="mt-4 flex flex-wrap justify-center gap-3">
               <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-sm text-blue-700">
                 <span className="h-2 w-2 rounded-full bg-blue-500" />
-                Starter: Short application, results within 2 weeks
+                Starter: Short application, results within 2-3 days
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-sm text-emerald-700">
+              <span className="hidden items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-sm text-emerald-700">
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                Core, Advanced, Elite: pay and get instant confirmation
+                Advanced, Elite: pay and get instant confirmation
               </span>
             </div>
           </div>
 
           {/* Cards */}
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {plans.map((plan) => (
+          <div className={`mx-auto mt-8 grid gap-5 ${
+            visiblePlans.length === 1 ? 'max-w-sm'
+            : visiblePlans.length === 2 ? 'max-w-3xl sm:grid-cols-2'
+            : 'max-w-5xl sm:grid-cols-2 lg:grid-cols-3'
+          }`}>
+            {visiblePlans.map((plan) => (
               <div
                 key={plan.name}
                 className={`relative flex flex-col rounded-2xl bg-white transition hover:-translate-y-1 hover:shadow-xl ${
@@ -150,10 +162,20 @@ export default function PricingPage() {
                 <div className="flex flex-1 flex-col p-5 pt-8">
 
                   {/* Plan name */}
-                  <h2 className="text-lg font-bold text-slate-900">{plan.name}</h2>
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-lg font-bold text-slate-900">{plan.name}</h2>
+                    {'offerLabel' in plan && plan.offerLabel && (
+                      <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-600 ring-1 ring-red-200">
+                        {plan.offerLabel}
+                      </span>
+                    )}
+                  </div>
 
                   {/* Price */}
                   <div className="mt-1 flex items-baseline gap-2">
+                    {'originalPrice' in plan && plan.originalPrice && (
+                      <span className="text-xl font-semibold text-slate-400 line-through">{plan.originalPrice}</span>
+                    )}
                     <span className={`font-extrabold text-slate-900 ${plan.price === 'Free' ? 'text-3xl' : 'text-4xl'}`}>
                       {plan.price}
                     </span>
@@ -216,7 +238,7 @@ export default function PricingPage() {
           </div>
 
           {/* Footer note */}
-          <p className="mt-4 text-center text-xs text-slate-400">
+          <p className="mt-4 hidden text-center text-xs text-slate-400">
             *Starter deposit is refundable — returned in full once you&apos;ve attended 60%+ of sessions, or if you withdraw before Week 2.
           </p>
 

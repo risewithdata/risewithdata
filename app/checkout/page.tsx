@@ -4,10 +4,10 @@ import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { NavigationBar } from '@features/home/components/NavigationBar.client';
 
-const PLANS: Record<string, { price: string; amount: number; color: string }> = {
+const PLANS: Record<string, { price: string; amount: number; color: string; originalPrice?: string }> = {
   Core:     { price: '$89',  amount: 89,  color: 'bg-blue-600' },
   Advanced: { price: '$139', amount: 139, color: 'bg-brand-600' },
-  Elite:    { price: '$179', amount: 250, color: 'bg-slate-800' },
+  Elite:    { price: '$99', amount: 99, color: 'bg-slate-800', originalPrice: '$179' },
 };
 
 const EMPTY = { fullName: '', email: '', phone: '', zipcode: '' };
@@ -233,6 +233,15 @@ function CheckoutForm() {
                   <span className="text-slate-500">Course</span>
                   <span className="font-semibold text-slate-800">{plan} Plan</span>
                 </div>
+                {planInfo.originalPrice && (
+                  <div className="mt-1.5 flex items-center justify-between text-sm">
+                    <span className="text-slate-500">Black Friday offer</span>
+                    <span className="flex items-baseline gap-2">
+                      <span className="text-slate-400 line-through">{planInfo.originalPrice}</span>
+                      <span className="font-semibold text-red-600">{planInfo.price}</span>
+                    </span>
+                  </div>
+                )}
                 {appliedCoupon && (
                   <div className="mt-1.5 flex items-center justify-between text-sm">
                     <span className="text-slate-500">Discount</span>

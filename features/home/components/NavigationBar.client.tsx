@@ -28,7 +28,7 @@ const navigation = [
       {
         name: 'November Cohort',
         href: '/fellowships/power-bi-data-analyst-fellowship',
-        meta: 'Starts Nov 28th',
+        meta: 'Starts Dec 5th',
       },
       /* {
         name: 'Cohort Lincoln',

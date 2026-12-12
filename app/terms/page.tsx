@@ -92,7 +92,7 @@ export default function TermsPage() {
                   <div className="mt-5 space-y-6 text-sm leading-relaxed text-[#3A3935]">
                     <p>
                       The Services, like the Data Analyst Fellowship, is a live, cohort-based, project-based Power BI and data analytics
-                      program of about 10 weeks, with two live sessions per week (Saturday and Sunday, 10:00 to 11:15 AM Eastern Time),
+                      program of about 7 weeks, with two live sessions per week (Saturday and Sunday, 10:00 to 11:15 AM Eastern Time),
                       weekly instructor feedback, and career coaching. Cohorts are limited to 20 seats. Sessions are recorded and made
                       available to enrolled students.
                     </p>

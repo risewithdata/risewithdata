@@ -1,197 +1,211 @@
 'use client';
 
+import { useState } from 'react';
 import { NavigationBar } from '@features/home/components/NavigationBar.client';
 import { Footer } from '@features/home/components/Footer';
 
+const HIGHLIGHT = 'bg-[linear-gradient(transparent_55%,rgba(196,138,40,0.3)_55%)] px-0.5 font-bold text-slate-900';
+
+const PILLARS = [
+  {
+    title: 'Hands-on learning',
+    text: 'Work hands-on with datasets, reports and analytics problems.',
+    icon: <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />,
+  },
+  {
+    title: 'Mentor-led cohorts',
+    text: 'Learn directly from industry experts in Data & AI roles.',
+    icon: <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />,
+  },
+  {
+    title: 'Career outcomes',
+    text: 'Build job-ready skills that turn into opportunities.',
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="5" />
+        <circle cx="12" cy="12" r="1" fill="currentColor" />
+      </>
+    ),
+  },
+];
+
+const PEOPLE: {
+  tag: string;
+  name: string;
+  photo?: string;
+  initials: string;
+  linkedin: string;
+  role: string;
+  bio: string;
+}[] = [
+  {
+    tag: 'Team',
+    name: 'Leland Shamo',
+    photo: '/Advisor1.jpeg',
+    initials: 'LS',
+    linkedin: 'https://www.linkedin.com/in/leland-c-shamo/',
+    role: 'CEO, Rise With Data · Sr. Manager, Talent Acquisition Operations & People Analytics, Renuity',
+    bio: 'Ex-Marine and workforce planning leader with 25+ years of experience building recruiting teams and People Analytics models at Renuity, Chewy, Misfits Market, and Carvana.',
+  },
+  {
+    tag: 'Team',
+    name: 'Ranjana Chowdaiah',
+    photo: '/rajana.jpeg',
+    initials: 'RC',
+    linkedin: 'https://www.linkedin.com/in/ranjana-b-8b109027/',
+    role: 'Lead Trainer, Rise With Data · Business Intelligence & Analytics Consultant, Xerox (Ex- Deloitte, Cisco)',
+    bio: 'Lead Trainer at RiseWithData. Business Intelligence and Analytics Consultant at Xerox with deep expertise in Power BI, data modeling, and enterprise reporting. Brings real-world BI project experience to every session.',
+  },
+  {
+    tag: 'Advisor',
+    name: 'Chay Farrell Matney',
+    photo: '/Chay.png',
+    initials: 'CM',
+    linkedin: 'https://www.linkedin.com/in/cpieper/',
+    role: 'Director, Human Resources, Griffith Foods (Ex- Target, Chewy)',
+    bio: 'Strategic HR executive with 17+ years aligning people strategy with business goals.',
+  },
+  {
+    tag: 'Advisor',
+    name: 'Brack Sullivan',
+    photo: '/Headshot.png',
+    initials: 'BS',
+    linkedin: 'https://www.linkedin.com/in/brack-s-3882722/',
+    role: 'Head of Talent Acquisition, Lyric (Ex- Github,  Home Depot, Walt Disney)',
+    bio: 'Global talent acquisition executive with 20+ years of experience in enterprise talent strategy.',
+  },
+];
+
+const TABS = [
+  { id: 'mission', label: 'Our Mission' },
+  { id: 'team', label: 'Our Team & Advisors' },
+] as const;
 
 export default function AboutPage() {
+  const [tab, setTab] = useState<(typeof TABS)[number]['id']>('mission');
+
   return (
     <>
       <NavigationBar />
 
       <main className="bg-white">
+        <section className="mx-auto max-w-6xl px-6 pb-16 pt-10">
 
-        {/* ================= HERO WITH GRADIENT ================= */}
-        <section className="relative overflow-hidden">
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">About Us</span>
+          <h1 className="mt-2 max-w-[20ch] text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+            <span className="text-brand-600">Mostly free</span> live training.{' '}
+            <span className="text-brand-600">People over profits.</span>
+          </h1>
 
-          {/* Gradient background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800" />
+          {/* Tabs */}
+          <div role="tablist" className="mb-7 mt-5 inline-flex rounded-full bg-[#f4f1ea] p-1.5">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={tab === t.id}
+                onClick={() => setTab(t.id)}
+                className={`rounded-full px-5 py-2 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 ${
+                  tab === t.id ? 'bg-white text-slate-900 shadow' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
 
-          {/* Glow effects */}
-          <div className="absolute -top-40 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-brand-500/20 blur-3xl" />
-          <div className="absolute bottom-0 right-0 h-[400px] w-[400px] rounded-full bg-purple-500/10 blur-3xl" />
-
-        </section>
-
-        {/* ================= MISSION SECTION ================= */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-warm-100 py-16">
-
-          {/* Background glows */}
-          <div className="pointer-events-none absolute -top-20 right-0 h-[420px] w-[420px] rounded-full bg-brand-100/50 blur-3xl" />
-          <div className="pointer-events-none absolute bottom-0 left-0 h-[300px] w-[300px] rounded-full bg-sky-100/50 blur-3xl" />
-
-          <div className="relative mx-auto max-w-6xl px-6">
-
-            {/* Two-column layout */}
-            <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
-
-              {/* Left — headline + paragraphs */}
-              <div>
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="h-px w-10 bg-brand-500" />
-                  <span className="text-xs font-bold uppercase tracking-widest text-brand-600">Our Mission</span>
-                </div>
-
-                <h2 className="text-4xl font-bold leading-tight text-slate-900">
-                  Empowering talent with skills that{' '}
-                  <span className="text-brand-600">open doors</span>
-                </h2>
-
-                <div className="mt-8 space-y-5 text-base leading-relaxed text-slate-600">
-                  <p>
-                    Rise with Data is an education-focused platform dedicated to helping motivated
-                    individuals develop the skills needed to succeed in today's evolving job market.
-                    We provide <span className="font-semibold text-slate-800">live, online training</span> designed
-                    to bridge the gap between traditional education and the practical skills employers seek.
-                  </p>
-                  <p>
-                    We believe talent is everywhere, but access to quality training and mentorship is not.
-                    Through expert-led instruction, hands-on learning, and a supportive community, we help
-                    participants gain confidence, build real-world skills, and prepare for meaningful career opportunities.
-                  </p>
-                  <p>
-                    At Rise with Data, we value motivation, commitment, and a willingness to learn. Our
-                    mission is to empower individuals with the knowledge, mindset, and skills needed to
-                    achieve better careers, greater financial stability, and an improved quality of life.
-                  </p>
-                </div>
+          {/* Our Mission */}
+          {tab === 'mission' && (
+            <div role="tabpanel" className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+              <div className="space-y-3 text-justify text-base leading-relaxed text-slate-600 hyphens-auto">
+                <p>
+                  Great talent is everywhere. Access to quality training and mentorship isn&apos;t.{' '}
+                  <strong className="text-slate-900">Rise with Data exists to close that gap</strong> by giving
+                  motivated people the skills to succeed in today&apos;s job market. Our trainings are{' '}
+                  <span className={HIGHLIGHT}>mostly free</span>, by design: we put{' '}
+                  <span className={HIGHLIGHT}>people before profits</span>.
+                </p>
+                <p>
+                  We run <strong className="text-slate-900">live, online training</strong> that connects traditional
+                  education with the practical skills employers look for. Our expert-led sessions, hands-on projects
+                  and supportive community help participants build confidence, create portfolio-ready work, and get
+                  ready for meaningful career opportunities.
+                </p>
+                <p>
+                  We value motivation, commitment and a willingness to learn. If you bring those, we&apos;ll help you
+                  build the knowledge and mindset for a better career, greater financial stability and an improved
+                  quality of life.
+                </p>
               </div>
 
-              {/* Right — value pillars */}
-              <div className="space-y-4">
-
-                {/* Quote callout */}
-                <div className="relative rounded-2xl bg-gradient-to-br from-brand-600 to-brand-700 p-8 text-white shadow-xl shadow-brand-500/25">
-                  <svg className="mb-4 h-8 w-8 text-brand-300/60" fill="currentColor" viewBox="0 0 32 32">
-                    <path d="M9.352 4C4.456 7.456 1 13.12 1 19.36c0 5.088 3.072 8.064 6.624 8.064 3.36 0 5.856-2.688 5.856-5.856 0-3.168-2.208-5.472-5.088-5.472-.576 0-1.344.096-1.536.192.48-3.264 3.552-7.104 6.624-9.024L9.352 4zm16.512 0c-4.8 3.456-8.256 9.12-8.256 15.36 0 5.088 3.072 8.064 6.624 8.064 3.264 0 5.856-2.688 5.856-5.856 0-3.168-2.304-5.472-5.184-5.472-.576 0-1.248.096-1.44.192.48-3.264 3.456-7.104 6.528-9.024L25.864 4z"/>
-                  </svg>
-                  <p className="text-lg font-medium leading-relaxed">
-                    Talent is everywhere — but access to quality training and mentorship is not. We are here to change that.
-                  </p>
-                </div>
-
-                {/* Three pillars */}
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100 text-center">
-                    <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50">
+              <div className="grid gap-3">
+                {PILLARS.map((p) => (
+                  <div key={p.title} className="flex gap-3.5 rounded-2xl border border-slate-200/70 bg-slate-50 px-4 py-3.5">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-brand-50">
                       <svg className="h-5 w-5 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        {p.icon}
                       </svg>
                     </div>
-                    <p className="text-sm font-semibold text-slate-800">Hands-on Learning</p>
-                    <p className="mt-1 text-xs text-slate-500">Work on real-world datasets, reports, and analytics problems.</p>
-                  </div>
-                  <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100 text-center">
-                    <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50">
-                      <svg className="h-5 w-5 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
+                    <div>
+                      <p className="text-[15px] font-bold text-slate-900">{p.title}</p>
+                      <p className="text-sm text-slate-600">{p.text}</p>
                     </div>
-                    <p className="text-sm font-semibold text-slate-800">Mentor-led Cohorts</p>
-                    <p className="mt-1 text-xs text-slate-500">Learn directly from industry experts in Data & AI roles.</p>
                   </div>
-                  <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100 text-center">
-                    <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50">
-                      <svg className="h-5 w-5 text-violet-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                      </svg>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Our Team & Advisors */}
+          {tab === 'team' && (
+            <div role="tabpanel" className="grid gap-4 md:grid-cols-2">
+              {PEOPLE.map((person) => (
+                <div key={person.name} className="flex flex-col gap-3 rounded-2xl border border-slate-200/70 bg-slate-50 p-5">
+                  {person.photo ? (
+                    <img
+                      src={person.photo}
+                      alt={person.name}
+                      className="h-[72px] w-[72px] rounded-full object-cover ring-2 ring-brand-200"
+                    />
+                  ) : (
+                    <div
+                      aria-hidden="true"
+                      className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-brand-50 text-xl font-bold text-brand-700 ring-2 ring-brand-200"
+                    >
+                      {person.initials}
                     </div>
-                    <p className="text-sm font-semibold text-slate-800">Career Outcomes</p>
-                    <p className="mt-1 text-xs text-slate-500">Build job-ready skills that translate into real opportunities.</p>
+                  )}
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="mb-1 inline-block rounded-full border border-brand-200 bg-brand-50 px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-brand-700">
+                          {person.tag}
+                        </span>
+                        <p className="text-[17px] font-bold text-slate-900">{person.name}</p>
+                      </div>
+                      <a
+                        href={person.linkedin}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${person.name} on LinkedIn`}
+                        className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded bg-[#0A66C2] text-[13px] font-bold text-white hover:opacity-80"
+                      >
+                        in
+                      </a>
+                    </div>
+                    <p className="mt-0.5 text-[13.5px] font-medium leading-snug text-brand-700">
+                      {person.role.split(' · ').map((line) => (
+                        <span key={line} className="block">{line}</span>
+                      ))}
+                    </p>
+                    <p className="mt-2 text-justify text-[13.5px] leading-relaxed text-slate-600 hyphens-auto">{person.bio}</p>
                   </div>
                 </div>
-
-              </div>
+              ))}
             </div>
-          </div>
-        </section>
-
-        {/* ================= ADVISORS ================= */}
-        <section className="bg-white py-16">
-          <div className="mx-auto max-w-6xl px-6">
-
-            <h2 className="text-3xl font-bold text-slate-900 mb-5">Our Team</h2>
-
-            <div className="flex flex-wrap gap-8">
-              {/* Leland Shamo */}
-              <div className="flex items-center gap-6 rounded-2xl border border-slate-100 bg-slate-50 p-6 shadow-sm w-full max-w-md">
-                <img
-                  src="/Advisor1.jpeg"
-                  alt="Leland Shamo"
-                  className="h-24 w-24 rounded-full object-cover ring-2 ring-brand-200 flex-shrink-0"
-                />
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-lg font-semibold text-slate-900">Leland Shamo</p>
-                    <a href="https://www.linkedin.com/in/leland-c-shamo/" target="_blank" rel="noreferrer" aria-label="Leland Shamo on LinkedIn" className="flex-shrink-0 text-[#0A66C2] hover:opacity-75 transition-opacity">
-                      <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    </a>
-                  </div>
-                  <p className="text-sm text-brand-600 font-medium mt-0.5">CEO, Rise With Data, <br/>
-Sr. Manager, Talent Acquisition Operations & People Analytics, Renuity</p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    Ex-Marine and workforce planning leader with 25+ years of experience building recruiting teams and People Analytics models at Renuity, Chewy, Misfits Market, and Carvana.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <h2 className="text-3xl font-bold text-slate-900 mb-5 mt-10">Our Advisors</h2>
-
-            <div className="flex flex-wrap gap-8">
-              {/* Leland Shamo */}
-              <div className="flex items-center gap-6 rounded-2xl border border-slate-100 bg-slate-50 p-6 shadow-sm w-full max-w-md">
-                <img
-                  src="/Chay.png"
-                  alt="Chay Farrell Matney"
-                  className="h-24 w-24 rounded-full object-cover ring-2 ring-brand-200 flex-shrink-0"
-                />
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-lg font-semibold text-slate-900">Chay Farrell Matney</p>
-                    <a href="https://www.linkedin.com/in/cpieper/" target="_blank" rel="noreferrer" aria-label="Chay Farrell Matney on LinkedIn" className="flex-shrink-0 text-[#0A66C2] hover:opacity-75 transition-opacity">
-                      <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    </a>
-                  </div>
-                  <p className="text-sm text-brand-600 font-medium mt-0.5">Director, Human Resources, Griffith Foods</p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    Strategic HR executive with 17+ years aligning people strategy with business growth and operational transformation across manufacturing, fulfillment, and retail, including roles at Chewy, Ingredion, and Target.
-                  </p>
-                </div>
-              </div>
-               <div className="flex items-center gap-6 rounded-2xl border border-slate-100 bg-slate-50 p-6 shadow-sm w-full max-w-md">
-                <img
-                  src="/Headshot.png"
-                  alt="Chay Farrell Matney"
-                  className="h-24 w-24 rounded-full object-cover ring-2 ring-brand-200 flex-shrink-0"
-                />
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-lg font-semibold text-slate-900">Brack Sullivan</p>
-                    <a href="https://www.linkedin.com/in/brack-s-3882722/" target="_blank" rel="noreferrer" aria-label="Brack Sullivan on LinkedIn" className="flex-shrink-0 text-[#0A66C2] hover:opacity-75 transition-opacity">
-                      <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    </a>
-                  </div>
-                  <p className="text-sm text-brand-600 font-medium mt-0.5">Head of Talent Acquisition, Lyric
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    Global talent acquisition executive with 20+ years of experience in enterprise talent strategy, workforce planning, and building high-performing recruiting teams across GitHub, Chewy, Disney, and The Home Depot.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-          </div>
+          )}
         </section>
 
         {/* ================= FINAL CTA ================= */}

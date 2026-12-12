@@ -146,7 +146,7 @@ function buildStudentAckHtml(d: {
     <p style="margin:0 0 24px;color:#0f172a;font-size:15px;line-height:1.65;">
       Hi ${d.firstName},<br><br>
       We received your application for the <strong>${program}</strong> and we're excited you're here.
-      Our team personally reviews every application — you'll hear from us within 2 weeks.
+      Our team personally reviews every application — you'll hear from us within 2-3 days.
     </p>
 
     <!-- Receipt table -->

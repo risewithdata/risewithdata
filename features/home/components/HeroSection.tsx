@@ -16,10 +16,10 @@ export function HeroSection() {
             <span className="bg-gradient-to-r from-brand-600 to-brand-500 bg-clip-text text-transparent">
               Data Analyst
             </span>{' '}
-            Skills in 10 weeks
+            Skills in 7 weeks
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-slate-500">
-            Learn live, build real projects. Create Power BI reports and end-to-end fabric projects hands-on.
+            Learn live, build real projects. Develop and work on End-to-End Power BI Projects.
           </p>
         </div>
 

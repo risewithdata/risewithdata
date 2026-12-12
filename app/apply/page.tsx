@@ -16,7 +16,7 @@ const steps = [
   {
     step: '02',
     title: 'Application Review',
-    body: 'Our team reviews your application within 2 weeks and reaches out via email.',
+    body: 'Our team reviews your application within 2-3 days and reaches out via email.',
   },
   {
     step: '03',
@@ -98,7 +98,7 @@ export default function ApplyPage() {
             <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
               <h2 className="mb-1 text-xl font-bold text-slate-900">Student Application</h2>
               <p className="mb-7 text-sm text-slate-500">
-                All fields are required. We'll review and get back to you within 2 weeks.
+                All fields are required. We'll review and get back to you within 2-3 days.
               </p>
               <ApplyForm />
             </div>

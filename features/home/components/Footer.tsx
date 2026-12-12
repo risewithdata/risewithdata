@@ -11,7 +11,7 @@ export function Footer() {
               RiseWithData
             </a>
             <p className="mt-4 max-w-xs text-sm leading-relaxed">
-              Live, project-based Power BI and data analytics training. Build in-demand skills in 10 weeks.
+              Live, project-based Power BI and data analytics training. Build in-demand skills in 7 weeks.
             </p>
             <div className="mt-6 flex gap-4 text-sm">
               <a href="https://www.linkedin.com/company/rise-with-data/posts/" className="hover:text-white" target="_blank" rel="noopener noreferrer">

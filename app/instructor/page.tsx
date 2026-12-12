@@ -10,7 +10,7 @@ export const metadata = {
 const roles = [
   {
     title: 'Cohort Instructor',
-    desc: 'Lead an entire 10-week cohort from kickoff through Demo Day with weekly live sessions, assignments, and real-world projects.',
+    desc: 'Lead an entire 7-week cohort from kickoff through Demo Day with weekly live sessions, assignments, and real-world projects.',
     time: '4–6 hrs / week',
     badge: 'Most Impactful',
   },
@@ -152,7 +152,7 @@ export default function InstructorPage() {
             <ol className="mt-5 space-y-4">
               {[
                 'Submit your application below',
-                'We review your profile within 2 weeks',
+                'We review your profile within 2-3 days',
                 'Intro call with our program director',
                 'Onboarding, prep materials & your first session',
               ].map((step, i) => (
@@ -173,7 +173,7 @@ export default function InstructorPage() {
             <div className="bg-gradient-to-br from-brand-950 to-brand-900 px-8 py-7 text-white">
               <h2 className="text-xl font-bold">Application</h2>
               <p className="mt-1 text-sm text-slate-300">
-                Takes less than 2 minutes. We'll reach out within 2 weeks.
+                Takes less than 2 minutes. We'll reach out within 2-3 days.
               </p>
             </div>
             <div className="p-8">

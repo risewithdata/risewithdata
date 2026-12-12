@@ -36,7 +36,7 @@ export function ApplyForm() {
         const json = await res.json().catch(() => ({}));
         throw new Error(json.error ?? 'Submission failed');
       }
-      showSuccess('Application submitted! We\'ll review it and reach out within 2 weeks.');
+      showSuccess('Application submitted! We\'ll review it and reach out within 2-3 days.');
       reset();
     } catch (err) {
       showError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
@@ -122,7 +122,7 @@ export function ApplyForm() {
           }`}
         >
           <option value="" disabled>Select a cohort</option>
-          <option value="Cohort Lincoln">Next Cohort (Tentative – Nov 2026)</option>
+          <option value="Cohort Lincoln">Next Cohort (Dec 5, 2026)</option>
         </select>
         {errors.courseApplied && (
           <p className="mt-1.5 text-xs text-red-600">{errors.courseApplied.message}</p>
@@ -132,7 +132,7 @@ export function ApplyForm() {
       {/* Workforce question */}
       <div>
         <label className="mb-1.5 block text-sm font-medium text-slate-700">
-          In the next 3–6 months are you planning to enter the workforce?{' '}
+          In the next 12 months are you planning to enter the workforce?{' '}
           <span className="text-red-500">*</span>
         </label>
         <select

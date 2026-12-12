@@ -378,8 +378,8 @@ function EnrollCard({ fellowship }: { fellowship: ReturnType<typeof getFellowshi
             This fellowship includes
           </p>
           {[
-            '10 weeks of live instruction',
-            '20 live sessions',
+            '7 weeks of live instruction',
+            '14 live sessions',
             'Real-world capstone project',
             'Instructor & peer feedback',
             'Fellowship certificate',
